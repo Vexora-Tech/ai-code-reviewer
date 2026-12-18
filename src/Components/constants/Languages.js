@@ -5,6 +5,29 @@ export const languages = [
     file: "main.js",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
     helloWorld: `console.log("Hello, World!");`,
+    // Shown on first load (and when re-selecting JS) so the editor
+    // opens on real, reviewable code instead of a one-liner.
+    // Spot the bug before the AI does.
+    sample: `// Shopping cart total calculator
+const cart = [
+  { name: "Keyboard", price: 2499, qty: 1 },
+  { name: "Mouse", price: 1299, qty: 2 },
+  { name: "USB-C Cable", price: 499, qty: 3 },
+];
+
+function calculateTotal(items, discountPercent = 0) {
+  let total = 0;
+
+  for (let i = 0; i <= items.length; i++) {
+    total += items[i].price * items[i].qty;
+  }
+
+  const discount = total * (discountPercent / 100);
+  return total - discount;
+}
+
+const finalAmount = calculateTotal(cart, 10);
+console.log("Final amount: ₹" + finalAmount);`,
   },
   {
     name: "TS",
@@ -86,7 +109,7 @@ func main() {
     name: "Rust",
     key: "rust",
     file: "main.rs",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/rust/rust-plain.svg",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/rust/rust-original.svg",
     helloWorld: `fn main() {
     println!("Hello, World!");
 }`,

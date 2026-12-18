@@ -12,6 +12,12 @@ dist
 dist-ssr
 *.local
 
+# Local environment files (may contain API keys) — the example
+# template stays tracked so setup is documented without secrets.
+.env
+.env.*
+!.env.example
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

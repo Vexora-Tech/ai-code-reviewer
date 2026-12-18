@@ -1,37 +1,203 @@
 @import "tailwindcss";
 
-
-p{
-  margin-top: 10px !important;
-  margin-bottom: 10px !important;
-  font-size: 16px;
-  color: rgb(208, 207, 207);
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
 }
 
-p > strong {
-    font-size: 24px;
-    color: rgb(246, 244, 244);
-    
-
+html,
+body {
+  background-color: #07090f;
+  color: #e4e4e7;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-code{
-    font-size: 18px;
+::selection {
+  background: rgba(139, 92, 246, 0.45);
+  color: #ffffff;
 }
 
-ul li{
-  color: rgb(208, 207, 207);
+/* Slim, theme-matched scrollbars for the rail and panels */
+.slim-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+.slim-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.slim-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+}
+.slim-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+.slim-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Soft entrance for the two main panels */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.rise-in {
+  animation: rise-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.rise-in-delayed {
+  animation: rise-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+/* Shimmering skeleton lines while a review is in flight */
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+.skeleton-line {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.05) 25%,
+    rgba(255, 255, 255, 0.13) 50%,
+    rgba(255, 255, 255, 0.05) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise-in,
+  .rise-in-delayed,
+  .skeleton-line {
+    animation: none;
+  }
+}
+
+/* ---- Rendered AI review (react-markdown output), scoped so it
+        never leaks into the surrounding UI ---- */
+.review-markdown {
+  font-size: 15px;
+  line-height: 1.75;
+  color: #d4d4d8;
+  overflow-wrap: break-word;
+}
+.review-markdown > *:first-child {
+  margin-top: 0;
+}
+.review-markdown h1,
+.review-markdown h2,
+.review-markdown h3,
+.review-markdown h4 {
+  color: #fafafa;
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 1.6em 0 0.6em;
+}
+.review-markdown h1 {
+  font-size: 1.45rem;
+}
+.review-markdown h2 {
+  font-size: 1.25rem;
+}
+.review-markdown h3 {
+  font-size: 1.08rem;
+}
+.review-markdown h4 {
+  font-size: 1rem;
+}
+.review-markdown p {
+  margin: 0.75em 0;
+}
+.review-markdown strong {
+  color: #fafafa;
+  font-weight: 650;
+}
+.review-markdown a {
+  color: #a78bfa;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.review-markdown ul,
+.review-markdown ol {
+  margin: 0.75em 0;
+  padding-left: 1.4em;
+}
+.review-markdown ul {
   list-style: disc;
-  padding-top: 10px;
 }
-
-li strong{
-  color: rgb(233, 233, 233);
+.review-markdown ol {
+  list-style: decimal;
 }
-
-pre{
-  background: #121212;
-  padding: 15px;
-  overflow: scroll;
-  border-radius: 10px;
+.review-markdown li {
+  margin: 0.4em 0;
+  padding-left: 0.2em;
+}
+.review-markdown li::marker {
+  color: #8b5cf6;
+}
+.review-markdown code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  color: #c4b5fd;
+  background: rgba(139, 92, 246, 0.14);
+  border: 1px solid rgba(139, 92, 246, 0.25);
+  border-radius: 6px;
+  padding: 0.12em 0.38em;
+}
+.review-markdown pre {
+  background: #0a0d16;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin: 1em 0;
+  overflow-x: auto;
+}
+.review-markdown pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: #e4e4e7;
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+.review-markdown blockquote {
+  border-left: 3px solid #8b5cf6;
+  background: rgba(139, 92, 246, 0.08);
+  border-radius: 0 10px 10px 0;
+  margin: 1em 0;
+  padding: 0.6em 1em;
+  color: #e4e4e7;
+}
+.review-markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+  font-size: 14px;
+}
+.review-markdown th,
+.review-markdown td {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 8px 12px;
+  text-align: left;
+}
+.review-markdown th {
+  background: rgba(255, 255, 255, 0.05);
+  color: #fafafa;
+}
+.review-markdown hr {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin: 1.6em 0;
 }
