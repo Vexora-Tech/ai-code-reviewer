@@ -57,4 +57,4 @@ npm run lint     # Run ESLint
 
 ## Author
 
-Built by [Vansh Dhaka](https://github.com/Vexora-Tech).
+Built by [Vansh Kumar](https://github.com/Vexora-Tech).
